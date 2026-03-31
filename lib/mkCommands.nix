@@ -29,16 +29,19 @@ let
     if dir == null || ! builtins.pathExists dir then [] else
       let
         entries = builtins.readDir dir;
-        # Include files that are either:
-        # 1. Executable files (without .sh extension)
-        # 2. Files ending with .sh
+        # Include files that are:
+        # 1. Executable (any extension), OR
+        # 2. Have .sh extension (even if not executable)
+        # Excludes: hidden files, directories
         scriptNames = builtins.filter (name:
           let
             fileType = entries.${name};
-            isExecutable = fileType == "executable" || fileType == "symlink";
-            isShellScript = builtins.match ".*\\.sh$" name != null;
+            isExecutable = fileType == "executable";
+            isShellScript = pkgs.lib.hasSuffix ".sh" name;
+            isHidden = pkgs.lib.hasPrefix "." name;
+            isDirectory = fileType == "directory";
           in
-            isExecutable || isShellScript
+            (isExecutable || isShellScript) && !isHidden && !isDirectory
         ) (builtins.attrNames entries);
 
         mkScriptCommand = name:

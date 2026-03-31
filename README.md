@@ -81,7 +81,7 @@ Returns: `{ packages, apps }`
 
 | Option       | Type    | Description                             |
 | ------------ | ------- | --------------------------------------- |
-| `scriptsDir` | path    | Auto-discover `.sh` or executable files |
+| `scriptsDir` | path    | Auto-discover executable or `.sh` files |
 | `commands`   | attrset | Explicit `name -> path` mapping         |
 | `inline`     | attrset | Inline shell code (use `''` quotes)     |
 | `packages`   | list    | Extra packages for the shell            |
