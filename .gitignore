@@ -1,0 +1,8 @@
+.envrc
+.direnv/
+result
+result/
+test/flake.lock
+
+.sediment/
+AGENTS.md
